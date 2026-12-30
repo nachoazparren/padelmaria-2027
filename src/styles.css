@@ -1,0 +1,350 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-court: var(--court);
+  --color-court-deep: var(--court-deep);
+  --color-ball: var(--ball);
+  --color-win: var(--win);
+  --color-loss: var(--loss);
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: oklch(0.935 0.02 245);
+  --foreground: oklch(0.22 0.07 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.07 262);
+  --popover: oklch(0.97 0.012 245);
+  --popover-foreground: oklch(0.22 0.07 262);
+  --primary: oklch(0.47 0.17 255);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.9 0.03 245);
+  --secondary-foreground: oklch(0.22 0.07 262);
+  --muted: oklch(0.9 0.025 245);
+  --muted-foreground: oklch(0.47 0.04 258);
+  --accent: oklch(0.9 0.19 120);
+  --accent-foreground: oklch(0.22 0.07 262);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.86 0.03 248);
+  --input: oklch(0.86 0.025 250);
+  --ring: oklch(0.47 0.17 255);
+  --court: oklch(0.5 0.16 252);
+  --court-deep: oklch(0.38 0.14 258);
+  --ball: oklch(0.9 0.2 118);
+  --win: oklch(0.6 0.17 150);
+  --loss: oklch(0.56 0.22 27);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--court) 18%, transparent), transparent 70%), radial-gradient(color-mix(in oklab, var(--court) 10%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 22px 22px;
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+
+@utility court-surface {
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in oklab, white 10%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--court), var(--court-deep));
+}
+@utility tennis-ball {
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, white 45%, var(--ball)), var(--ball) 55%, color-mix(in oklab, black 15%, var(--ball)));
+  box-shadow: inset 0 -1px 2px color-mix(in oklab, black 25%, transparent);
+}
+@utility glass {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 color-mix(in oklab, white 60%, transparent) inset, 0 8px 24px -12px color-mix(in oklab, var(--court-deep) 35%, transparent);
+}
+@utility accent-bar {
+  &::before { content: ""; display: inline-block; width: 0.35rem; height: 1em; margin-right: 0.5rem; vertical-align: -0.1em; border-radius: 999px; background: linear-gradient(180deg, var(--ball), var(--court)); }
+}
+
+@layer components {
+  .match-feature {
+    min-height: 15.5rem;
+    background:
+      linear-gradient(115deg, color-mix(in oklab, var(--court-deep) 96%, black), var(--court-deep) 68%, var(--court)),
+      var(--court-deep);
+  }
+
+  .match-feature::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 48%, color-mix(in oklab, var(--court) 34%, transparent));
+    content: "";
+    pointer-events: none;
+  }
+
+  .match-racket {
+    position: absolute;
+    z-index: 1;
+    top: -10%;
+    right: -9%;
+    width: 55%;
+    height: 120%;
+    object-fit: contain;
+    transform: rotate(9deg);
+    filter: drop-shadow(0 16px 14px rgb(3 12 23 / 32%));
+    pointer-events: none;
+  }
+
+  .court-map {
+    position: relative;
+    min-height: 32rem;
+    overflow: hidden;
+    border: 8px solid oklch(0.28 0.045 240);
+    border-radius: 2rem;
+    isolation: isolate;
+    background:
+      linear-gradient(90deg, transparent 49.75%, rgb(245 250 250 / 68%) 49.75% 50.25%, transparent 50.25%),
+      linear-gradient(180deg, transparent 49.7%, rgb(245 250 250 / 54%) 49.7% 50.3%, transparent 50.3%),
+      repeating-linear-gradient(90deg, transparent 0 3.2rem, rgb(255 255 255 / 5%) 3.2rem 3.28rem),
+      radial-gradient(ellipse at 48% 40%, oklch(0.55 0.13 151), oklch(0.39 0.12 151) 73%);
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 8%), 0 18px 34px -24px rgb(5 26 40 / 55%);
+  }
+
+  .court-map-glass {
+    position: absolute;
+    inset: 0.45rem;
+    z-index: -1;
+    border: 2px solid rgb(222 242 245 / 85%);
+    border-radius: 1.45rem;
+    background:
+      linear-gradient(180deg, rgb(1 19 37 / 23%), transparent 14% 86%, rgb(1 19 37 / 23%)),
+      repeating-linear-gradient(90deg, transparent 0 2.8rem, rgb(225 245 250 / 11%) 2.8rem 2.9rem);
+  }
+
+  .court-map-lines {
+    position: absolute;
+    inset: 1.25rem 1rem;
+    border: 2px solid rgb(246 251 252 / 86%);
+    border-radius: 1.2rem;
+    pointer-events: none;
+  }
+
+  .court-map-net {
+    position: absolute;
+    top: 50%;
+    right: -0.6rem;
+    left: -0.6rem;
+    height: 0.7rem;
+    transform: translateY(-50%);
+    border-top: 2px solid rgb(255 255 255 / 76%);
+    border-bottom: 2px solid rgb(255 255 255 / 55%);
+    background: repeating-linear-gradient(90deg, rgb(255 255 255 / 15%) 0 5px, transparent 5px 10px), oklch(0.24 0.04 245 / 90%);
+    box-shadow: 0 3px 9px rgb(0 0 0 / 20%);
+  }
+
+  .court-map-service {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 0;
+    border-top: 2px solid rgb(246 251 252 / 78%);
+  }
+
+  .court-map-service-top { top: 25%; }
+  .court-map-service-bottom { bottom: 25%; }
+
+  .court-map-center {
+    position: absolute;
+    left: 50%;
+    width: 0;
+    border-left: 2px solid rgb(246 251 252 / 70%);
+    transform: translateX(-50%);
+  }
+
+  .court-map-center-top { top: 0; height: 25%; }
+  .court-map-center-bottom { bottom: 0; height: 25%; }
+
+  .court-map-link {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    min-height: 3.6rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgb(132 227 241 / 75%);
+    border-bottom: 3px solid oklch(0.81 0.15 202);
+    border-radius: 0.8rem;
+    color: white;
+    background: rgb(9 31 56 / 88%);
+    box-shadow: 0 5px 14px rgb(0 0 0 / 18%);
+    text-decoration: none;
+    backdrop-filter: blur(7px);
+    transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .court-map-link:hover,
+  .court-map-link:focus-visible {
+    transform: translateY(-2px);
+    background: oklch(0.28 0.07 235 / 96%);
+    box-shadow: 0 8px 18px rgb(0 0 0 / 28%);
+    outline: 3px solid oklch(0.88 0.14 205);
+    outline-offset: 2px;
+  }
+
+  .court-map-link-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 0.55rem;
+    color: oklch(0.87 0.14 203);
+    background: rgb(255 255 255 / 9%);
+  }
+
+  .court-map-chevron { color: oklch(0.87 0.14 203); }
+  .court-map-friendly { top: 13%; left: 4%; width: 43%; }
+  .court-map-tournaments { top: 13%; right: 4%; width: 43%; }
+  .court-map-training { bottom: 13%; left: 4%; width: 52%; }
+  .court-map-leagues { right: 4%; bottom: 13%; width: 38%; }
+
+}
+
+@media (max-width: 420px) {
+  .match-feature { min-height: 14.5rem; }
+  .match-feature > div { max-width: 70%; }
+  .match-racket { right: -15%; width: 62%; }
+  .court-map { min-height: 29rem; border-width: 6px; }
+  .court-map-link { gap: 0.35rem; padding: 0.45rem; }
+  .court-map-link-icon { width: 1.7rem; height: 1.7rem; }
+  .court-map-friendly,
+  .court-map-tournaments { width: 45%; }
+  .court-map-training { width: 52%; }
+  .court-map-leagues { width: 38%; }
+}
