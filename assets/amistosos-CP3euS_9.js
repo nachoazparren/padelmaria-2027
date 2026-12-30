@@ -1,0 +1,1 @@
+import{s as e}from"./index-CVpkYoVh.js";import{t}from"./MatchSection-CVzhOoab.js";var n=e(),r=()=>(0,n.jsx)(t,{type:`amistoso`,title:`Amistosos`,subtitle:`Partidos entre amigos`});export{r as component};

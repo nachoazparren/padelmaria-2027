@@ -1,0 +1,1 @@
+import{s as e}from"./index-CVpkYoVh.js";import{t}from"./MatchSection-CVzhOoab.js";var n=e(),r=()=>(0,n.jsx)(t,{type:`torneo`,title:`Torneos`,subtitle:`Competición por fases`});export{r as component};
