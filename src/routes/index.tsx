@@ -44,7 +44,7 @@ function Index() {
             </div>
           ) : <p className="mt-4">Todavía no hay partidos.</p>}
         </div>
-        <img src="/pala-maria.png" alt="" aria-hidden="true" className="match-racket" />
+        <img src={`${import.meta.env.BASE_URL}pala-maria.png`} alt="" aria-hidden="true" className="match-racket" />
       </section>
 
       <section>
