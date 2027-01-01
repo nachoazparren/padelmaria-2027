@@ -81,30 +81,30 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.935 0.02 245);
-  --foreground: oklch(0.22 0.07 262);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.07 262);
-  --popover: oklch(0.97 0.012 245);
-  --popover-foreground: oklch(0.22 0.07 262);
-  --primary: oklch(0.47 0.17 255);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.9 0.03 245);
-  --secondary-foreground: oklch(0.22 0.07 262);
-  --muted: oklch(0.9 0.025 245);
-  --muted-foreground: oklch(0.47 0.04 258);
-  --accent: oklch(0.9 0.19 120);
-  --accent-foreground: oklch(0.22 0.07 262);
+  --background: oklch(0.95 0.018 92);
+  --foreground: oklch(0.24 0.055 252);
+  --card: oklch(0.985 0.012 92);
+  --card-foreground: oklch(0.24 0.055 252);
+  --popover: oklch(0.985 0.012 92);
+  --popover-foreground: oklch(0.24 0.055 252);
+  --primary: oklch(0.51 0.105 205);
+  --primary-foreground: oklch(0.985 0.012 92);
+  --secondary: oklch(0.88 0.055 202);
+  --secondary-foreground: oklch(0.24 0.055 252);
+  --muted: oklch(0.91 0.024 92);
+  --muted-foreground: oklch(0.48 0.04 252);
+  --accent: oklch(0.74 0.145 38);
+  --accent-foreground: oklch(0.22 0.055 252);
   --destructive: oklch(0.58 0.22 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.86 0.03 248);
-  --input: oklch(0.86 0.025 250);
-  --ring: oklch(0.47 0.17 255);
-  --court: oklch(0.5 0.16 252);
-  --court-deep: oklch(0.38 0.14 258);
-  --ball: oklch(0.9 0.2 118);
-  --win: oklch(0.6 0.17 150);
-  --loss: oklch(0.56 0.22 27);
+  --border: oklch(0.83 0.035 92);
+  --input: oklch(0.83 0.035 92);
+  --ring: oklch(0.51 0.105 205);
+  --court: oklch(0.58 0.12 202);
+  --court-deep: oklch(0.34 0.075 242);
+  --ball: oklch(0.86 0.12 105);
+  --win: oklch(0.56 0.13 151);
+  --loss: oklch(0.58 0.17 29);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -122,20 +122,20 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.2 0.045 248);
+  --foreground: oklch(0.965 0.012 92);
+  --card: oklch(0.25 0.05 248);
+  --card-foreground: oklch(0.965 0.012 92);
+  --popover: oklch(0.25 0.05 248);
+  --popover-foreground: oklch(0.965 0.012 92);
+  --primary: oklch(0.68 0.115 202);
+  --primary-foreground: oklch(0.2 0.045 248);
+  --secondary: oklch(0.32 0.06 242);
+  --secondary-foreground: oklch(0.965 0.012 92);
+  --muted: oklch(0.29 0.05 248);
+  --muted-foreground: oklch(0.74 0.025 92);
+  --accent: oklch(0.75 0.14 38);
+  --accent-foreground: oklch(0.2 0.045 248);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 10%);
@@ -347,4 +347,281 @@
   .court-map-tournaments { width: 45%; }
   .court-map-training { width: 52%; }
   .court-map-leagues { width: 38%; }
+}
+
+@layer components {
+  .retro-cover {
+    min-height: 21rem;
+    background:
+      linear-gradient(132deg, transparent 0 59%, oklch(0.71 0.14 37) 59% 79%, transparent 79%),
+      linear-gradient(155deg, oklch(0.55 0.12 202), oklch(0.38 0.09 226) 70%, oklch(0.28 0.065 246));
+    box-shadow: 0 18px 38px -25px oklch(0.27 0.065 244 / 72%), inset 0 1px 0 oklch(0.97 0.02 92 / 32%);
+  }
+
+  .retro-cover::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(135deg, transparent 0 2.8rem, oklch(0.91 0.04 197 / 8%) 2.8rem 2.9rem);
+    content: "";
+  }
+
+  .retro-cover-copy { max-width: 69%; }
+
+  .retro-kicker {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    border: 1px solid oklch(0.91 0.04 92 / 48%);
+    border-radius: 0.2rem;
+    padding: 0.28rem 0.48rem;
+    color: oklch(0.96 0.02 92);
+    background: oklch(0.26 0.055 244 / 34%);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .retro-wordmark {
+    max-width: 100%;
+    color: oklch(0.98 0.012 92);
+    font-size: clamp(2.3rem, 7.7vw, 4.7rem);
+    text-shadow: 3px 4px 0 oklch(0.24 0.055 250 / 42%);
+  }
+
+  .retro-wordmark span {
+    display: block;
+    width: fit-content;
+    margin-top: 0.3rem;
+    color: oklch(0.83 0.11 104);
+    font-size: 1.22em;
+    letter-spacing: 0.02em;
+  }
+
+  .retro-cover-rule {
+    position: relative;
+    width: 82%;
+    height: 0.45rem;
+    margin-top: 0.85rem;
+    background: oklch(0.91 0.04 92 / 88%);
+    transform: skewX(-18deg);
+  }
+
+  .retro-cover-rule span {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 27%;
+    height: 100%;
+    background: oklch(0.78 0.14 38);
+  }
+
+  .retro-cover-caption {
+    margin-top: 0.65rem;
+    color: oklch(0.96 0.025 92);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+
+  .retro-last-match { margin-top: 1.05rem; }
+
+  .retro-cover-racket {
+    position: absolute;
+    z-index: 0;
+    top: -8%;
+    right: -3%;
+    width: 43%;
+    height: 116%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    opacity: 0.78;
+    transform: rotate(7deg);
+    filter: drop-shadow(0 13px 15px oklch(0.16 0.04 240 / 34%));
+    pointer-events: none;
+  }
+
+  .retro-cover-ball {
+    position: absolute;
+    z-index: 1;
+    right: 13%;
+    bottom: 13%;
+    width: 2rem;
+    aspect-ratio: 1;
+    border: 2px solid oklch(0.95 0.035 92 / 78%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, oklch(0.94 0.15 105), oklch(0.79 0.15 104) 70%, oklch(0.59 0.11 104));
+    box-shadow: 0 5px 13px oklch(0.16 0.04 240 / 32%);
+  }
+
+  .retro-cover-ball::after {
+    position: absolute;
+    inset: 0.22rem 0.48rem;
+    border: 1px solid oklch(0.99 0.01 92 / 82%);
+    border-radius: 50%;
+    content: "";
+    transform: rotate(36deg);
+  }
+
+  .retro-checker {
+    width: 5.3rem;
+    height: 0.72rem;
+    background-color: oklch(0.96 0.015 92);
+    background-image: linear-gradient(45deg, oklch(0.26 0.055 250) 25%, transparent 25%, transparent 75%, oklch(0.26 0.055 250) 75%), linear-gradient(45deg, oklch(0.26 0.055 250) 25%, transparent 25%, transparent 75%, oklch(0.26 0.055 250) 75%);
+    background-position: 0 0, 0.36rem 0.36rem;
+    background-size: 0.72rem 0.72rem;
+  }
+
+  .retro-checker-cover {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    z-index: 2;
+    opacity: 0.78;
+  }
+
+  .retro-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .retro-section-title::before {
+    width: 0.48rem;
+    height: 1.22em;
+    background: var(--accent);
+    box-shadow: 0.28rem 0 0 oklch(0.55 0.12 202);
+    content: "";
+    transform: skewY(-16deg);
+  }
+
+  .retro-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .retro-menu-tile {
+    position: relative;
+    display: grid;
+    min-height: 7rem;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    overflow: hidden;
+    border: 1px solid oklch(0.28 0.06 244 / 17%);
+    border-bottom: 5px solid oklch(0.24 0.055 250 / 82%);
+    border-radius: 0.65rem;
+    padding: 0.85rem 0.75rem;
+    color: oklch(0.24 0.055 252);
+    text-decoration: none;
+    box-shadow: 0 7px 0 oklch(0.25 0.06 245 / 12%), 0 12px 20px -17px oklch(0.23 0.06 245 / 70%);
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+    transform: skewX(-1deg);
+  }
+
+  .retro-menu-tile::after {
+    position: absolute;
+    top: -1.1rem;
+    right: -1.05rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    border: 1px solid oklch(0.25 0.06 245 / 13%);
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .retro-menu-tile:hover,
+  .retro-menu-tile:focus-visible {
+    z-index: 2;
+    box-shadow: 0 4px 0 oklch(0.25 0.06 245 / 18%), 0 15px 22px -17px oklch(0.23 0.06 245 / 70%);
+    filter: saturate(1.05);
+    outline: 3px solid oklch(0.52 0.11 202 / 62%);
+    outline-offset: 2px;
+    transform: translateY(3px) skewX(-1deg);
+  }
+
+  .tone-coral { background: oklch(0.77 0.135 39); }
+  .tone-cream { background: oklch(0.975 0.025 92); }
+  .tone-sky { background: oklch(0.82 0.09 204); }
+
+  .retro-tile-icon {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    place-items: center;
+    border: 2px solid currentColor;
+    border-radius: 0.55rem;
+    background: oklch(0.99 0.01 92 / 48%);
+    transform: rotate(-4deg);
+  }
+
+  .retro-tile-icon svg { width: 1.45rem; height: 1.45rem; stroke-width: 2.4; }
+  .retro-tile-copy { min-width: 0; }
+
+  .retro-tile-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 3.5vw, 1.45rem);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .retro-tile-detail {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.67rem;
+    font-weight: 700;
+    line-height: 1.15;
+    opacity: 0.78;
+  }
+
+  .retro-tile-chevron { width: 1rem; height: 1rem; stroke-width: 3; }
+
+  .retro-stat {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid oklch(0.27 0.055 246 / 14%);
+    border-bottom: 4px solid oklch(0.28 0.06 244 / 68%);
+    border-radius: 0.65rem;
+    background: oklch(0.985 0.012 92);
+    padding: 0.8rem;
+    box-shadow: 0 6px 0 oklch(0.25 0.06 245 / 8%), 0 12px 20px -18px oklch(0.23 0.06 245 / 70%);
+  }
+
+  .retro-stat::after {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.4rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: oklch(0.74 0.14 38);
+    content: "";
+  }
+}
+
+@media (max-width: 420px) {
+  .retro-cover { min-height: 20rem; }
+  .retro-cover-copy { max-width: 78%; }
+  .retro-wordmark { font-size: clamp(2.2rem, 9.5vw, 3rem); }
+  .retro-cover-racket { top: 1%; right: -17%; width: 58%; opacity: 0.55; }
+  .retro-cover-ball { right: 8%; bottom: 14%; }
+  .retro-menu-grid { gap: 0.65rem; }
+  .retro-menu-tile { min-height: 6.6rem; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; padding: 0.7rem 0.55rem; }
+  .retro-tile-icon { width: 2.2rem; height: 2.2rem; }
+  .retro-tile-icon svg { width: 1.2rem; height: 1.2rem; }
+  .retro-tile-title { font-size: 1.08rem; }
+  .retro-tile-detail { font-size: 0.61rem; }
+  .retro-tile-chevron { display: none; }
 }

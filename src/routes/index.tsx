@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Dumbbell, Handshake, Medal, Trophy } from "lucide-react";
-import { ResultIcon, formatDate } from "@/components/ResultIcon";
+import { BarChart3, CalendarDays, ChevronRight, Dumbbell, Handshake, Medal, Trophy } from "lucide-react";
+import { formatDate } from "@/components/ResultIcon";
 import { latestMatch, useAppState } from "@/lib/store";
 import { matchOutcome } from "@/lib/score";
 
@@ -22,60 +22,61 @@ function Index() {
   const count = (t: string) => matches.filter((m) => m.type === t).length;
 
   return (
-    <div className="space-y-6">
-      <section className="match-feature relative overflow-hidden rounded-[1.75rem] p-5 text-primary-foreground shadow-xl sm:p-7">
-        <div className="relative z-10 max-w-[68%] sm:max-w-[62%]">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/80">Último partido</p>
-          {!s ? <div className="h-36" /> : last ? (
-            <div className="mt-4">
-              <div className="flex flex-wrap items-center gap-2 text-sm text-primary-foreground/85">
-                <span className="rounded-sm bg-accent px-2 py-0.5 text-xs font-bold uppercase text-accent-foreground">{TYPE_LABEL[last.type]}</span>
-                <span className="truncate">{last.tournament ?? last.league ?? ""}{last.phase ? ` · ${last.phase}` : ""}</span>
+    <div className="space-y-6 pb-2">
+      <section className="retro-cover relative isolate overflow-hidden rounded-[1.4rem] p-5 text-primary-foreground shadow-xl sm:p-7">
+        <div className="retro-cover-copy relative z-10">
+          <p className="retro-kicker">Pista, partidos y recuerdos</p>
+          <h1 className="retro-wordmark font-display font-extrabold uppercase leading-[0.78] tracking-tight">
+            PadelMaría <span>2027</span>
+          </h1>
+          <div className="retro-cover-rule" aria-hidden="true"><span /></div>
+          <p className="retro-cover-caption">Tu temporada. A tu manera.</p>
+          <div className="retro-last-match">
+            <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-primary-foreground/75">Último partido</p>
+            {!s ? <div className="h-12" /> : last ? (
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="rounded-sm bg-accent px-2 py-0.5 text-xs font-extrabold uppercase text-accent-foreground">{TYPE_LABEL[last.type]}</span>
+                <span className="text-sm font-semibold">{last.partner} y yo · {last.score}</span>
+                <span className="text-xs text-primary-foreground/75">{formatDate(last.date)}</span>
               </div>
-              <div className="mt-3 grid gap-1">
-                <p className="text-lg font-semibold">{last.partner} y yo</p>
-                <p className="text-sm text-primary-foreground/75">vs {last.rivals}</p>
-              </div>
-              <div className="mt-3 flex items-center gap-3">
-                <ResultIcon score={last.score} className="size-6" />
-                <span className="font-display text-5xl font-extrabold leading-none tracking-wide sm:text-6xl">{last.score}</span>
-              </div>
-              <p className="mt-3 text-sm text-primary-foreground/85">{formatDate(last.date)}</p>
-            </div>
-          ) : <p className="mt-4">Todavía no hay partidos.</p>}
+            ) : <p className="mt-2 text-sm font-medium">Todavía no hay partidos. ¡A por el primero!</p>}
+          </div>
         </div>
-        <img src={`${import.meta.env.BASE_URL}pala-maria.png`} alt="" aria-hidden="true" className="match-racket" />
+        <img src={`${import.meta.env.BASE_URL}pala-maria.png`} alt="" aria-hidden="true" className="retro-cover-racket" />
+        <span className="retro-cover-ball" aria-hidden="true" />
+        <div className="retro-checker retro-checker-cover" aria-hidden="true" />
       </section>
 
-      <section>
-        <h2 className="accent-bar mb-3 text-2xl font-bold uppercase">Evolución</h2>
+      <section aria-labelledby="accesos-title">
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <h2 id="accesos-title" className="retro-section-title">Elige pista</h2>
+          <p className="pb-1 text-xs font-semibold text-muted-foreground">Accesos rápidos</p>
+        </div>
+        <div className="retro-menu-grid">
+          <MenuTile to="/amistosos" icon={Handshake} title="Partidos" detail={`${count("amistoso")} amistosos`} tone="coral" />
+          <MenuTile to="/entrenamientos" icon={Dumbbell} title="Entrenamiento" detail={`${sessions} sesiones`} tone="cream" />
+          <MenuTile to="/calendario" icon={CalendarDays} title="Calendario" detail="Agenda de juego" tone="sky" />
+          <a href="#evolucion" className="retro-menu-tile tone-cream">
+            <span className="retro-tile-icon"><BarChart3 aria-hidden="true" /></span>
+            <span className="retro-tile-copy"><span className="retro-tile-title">Estadísticas</span><span className="retro-tile-detail">Mira tu evolución</span></span>
+            <ChevronRight className="retro-tile-chevron" aria-hidden="true" />
+          </a>
+          <MenuTile to="/torneos" icon={Trophy} title="Torneos" detail={`${count("torneo")} registrados`} tone="coral" />
+          <MenuTile to="/ligas" icon={Medal} title="Ligas" detail={`${count("liga")} registradas`} tone="sky" />
+        </div>
+      </section>
+
+      <section id="evolucion" className="scroll-mt-24" aria-labelledby="evolucion-title">
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <h2 id="evolucion-title" className="retro-section-title">Evolución</h2>
+          <p className="pb-1 text-xs font-semibold text-muted-foreground">La temporada en números</p>
+        </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           <Stat label="Jugados" value={matches.length} />
           <Stat label="Victorias" value={wins} tone="text-win" />
           <Stat label="Derrotas" value={losses} tone="text-loss" />
           <Stat label="% victorias" value={`${pct}%`} />
-          <Stat label="Entrenamientos" value={sessions} className="col-span-2 sm:col-span-1" />
-        </div>
-      </section>
-
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 className="accent-bar text-2xl font-bold uppercase">Pista de María</h2>
-          <p className="pb-0.5 text-xs font-semibold text-muted-foreground">Toca una zona para entrar</p>
-        </div>
-        <div className="court-map" aria-label="Accesos a las secciones de pádel">
-          <div className="court-map-glass" aria-hidden="true" />
-          <div className="court-map-lines" aria-hidden="true">
-            <span className="court-map-net" />
-            <span className="court-map-service court-map-service-top" />
-            <span className="court-map-service court-map-service-bottom" />
-            <span className="court-map-center court-map-center-top" />
-            <span className="court-map-center court-map-center-bottom" />
-          </div>
-          <MapLink to="/amistosos" icon={Handshake} title="Amistosos" detail={`${count("amistoso")} partidos`} className="court-map-friendly" />
-          <MapLink to="/torneos" icon={Trophy} title="Torneos" detail={`${count("torneo")} partidos`} className="court-map-tournaments" />
-          <MapLink to="/entrenamientos" icon={Dumbbell} title="Entrenamientos" detail={`${sessions} sesiones`} className="court-map-training" />
-          <MapLink to="/ligas" icon={Medal} title="Ligas" detail={`${count("liga")} partidos`} className="court-map-leagues" />
+          <Stat label="Entrenos" value={sessions} className="col-span-2 sm:col-span-1" />
         </div>
       </section>
     </div>
@@ -84,19 +85,19 @@ function Index() {
 
 function Stat({ label, value, tone = "", className = "" }: { label: string; value: string | number; tone?: string; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-border glass p-4 ${className}`}>
+    <div className={`retro-stat ${className}`}>
       <p className={`font-display text-4xl font-extrabold leading-none ${tone}`}>{value}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{label}</p>
+      <p className="mt-1 text-xs font-bold uppercase tracking-wide text-muted-foreground">{label}</p>
     </div>
   );
 }
 
-function MapLink({ to, icon: Icon, title, detail, className }: { to: "/entrenamientos" | "/amistosos" | "/torneos" | "/ligas"; icon: typeof Trophy; title: string; detail: string; className: string }) {
+function MenuTile({ to, icon: Icon, title, detail, tone }: { to: "/entrenamientos" | "/amistosos" | "/torneos" | "/ligas" | "/calendario"; icon: typeof Trophy; title: string; detail: string; tone: "coral" | "cream" | "sky" }) {
   return (
-    <Link to={to} className={`court-map-link ${className}`}>
-      <span className="court-map-link-icon"><Icon className="size-5" aria-hidden="true" /></span>
-      <span><span className="block font-display text-base font-extrabold uppercase leading-tight sm:text-lg">{title}</span><span className="mt-0.5 block text-[10px] font-semibold opacity-80 sm:text-xs">{detail}</span></span>
-      <ChevronRight className="court-map-chevron size-4" aria-hidden="true" />
+    <Link to={to} className={`retro-menu-tile tone-${tone}`}>
+      <span className="retro-tile-icon"><Icon aria-hidden="true" /></span>
+      <span className="retro-tile-copy"><span className="retro-tile-title">{title}</span><span className="retro-tile-detail">{detail}</span></span>
+      <ChevronRight className="retro-tile-chevron" aria-hidden="true" />
     </Link>
   );
 }
