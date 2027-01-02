@@ -26,10 +26,13 @@ function Index() {
       <section className="retro-cover relative isolate overflow-hidden rounded-[1.4rem] p-5 text-primary-foreground shadow-xl sm:p-7">
         <div className="retro-cover-copy relative z-10">
           <p className="retro-kicker">Objetivo Premier Padel</p>
-          <h1 className="retro-wordmark font-display font-extrabold uppercase leading-[0.78] tracking-tight">
-            PadelMaría <span>2027</span>
+          <h1 className="retro-wordmark font-display font-extrabold leading-[0.82] tracking-tight">
+            <span className="retro-wordmark-name">PadelMaría</span>
           </h1>
-          <div className="retro-cover-rule" aria-hidden="true"><span /></div>
+          <div className="retro-wordmark-subline" aria-hidden="true">
+            <span className="retro-wordmark-stripes"><i /><i /></span>
+            <span className="retro-wordmark-year">2027</span>
+          </div>
           <div className="retro-last-match">
             <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-primary-foreground/75">Último partido</p>
             {!s ? <div className="h-12" /> : last ? (
